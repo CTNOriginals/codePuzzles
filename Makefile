@@ -1,9 +1,18 @@
 include .make/main.mk
 
+.PHONY: go c zig watch
 
-rungo: ##@ run Run the golang program
+go: ##@run Run the golang program
 	cd ./go &&\
 	wgo run .
 
-runc: ##@ C run c
+c: ##@run Run c
 	wgo -cd ./c -xfile .exe gcc ./main.c :: ./a.exe
+
+zig: ##@run Run zig puzzles, or pass a="puzzleName..." to run specific puzzles
+	@cd ./zig && \
+		zig build run -- $(a)
+
+watch: ##@run Run t="arg" with wgo
+	wgo $(MAKE) $(t)
+	
