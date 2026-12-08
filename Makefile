@@ -11,7 +11,8 @@ c: ##@run Run c
 
 zig: ##@run Run zig puzzles, or pass a="puzzleName..." to run specific puzzles
 	@cd ./zig && \
-		echo ---- && \
+		echo ------------------ && \
+		echo && \
 		zig build run -- $(a)
 
 watch: ##@run Run t="arg" with wgo
