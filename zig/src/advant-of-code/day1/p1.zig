@@ -1,5 +1,5 @@
 const std = @import("std");
 
 pub fn solve() void {
-    // std.debug.print("Day 1\n", .{});
+    std.debug.print("Day 1\n", .{});
 }
