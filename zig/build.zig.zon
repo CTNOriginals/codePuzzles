@@ -1,0 +1,5 @@
+.{ .name = .puzzles, .version = "0.0.0", .minimum_zig_version = "0.17.1", .paths = .{
+    "build.zig",
+    "build.zig.zon",
+    "src",
+}, .fingerprint = 0xd40a691d43ed86c }
