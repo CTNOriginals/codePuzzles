@@ -25,21 +25,26 @@ var part1 = []adventofcode.TestCase{
 	// 	Input:  `[bksp] [/3] [*5] [oct]`,
 	// 	Expect: 0,
 	// },
-	// {
-	// 	// replacing digits works on the starting 0: 0, 8, 24, 72
-	// 	Input:  `[0->8] [*3]`,
-	// 	Expect: 104,
-	// },
+	{
+		// replacing digits works on the starting 0: 0, 8, 24, 72
+		Input:  `[0->8] [*3]`,
+		Expect: 104,
+	},
 	// {
 	// 	// multi-digit append, and bksp takes off only one digit
 	// 	Input:  `[12] [bksp]`,
 	// 	Expect: 122670,
 	// },
-	{
-		// oct of 8 is 10, *0 goes back to 0, bksp on one digit gives 0
-		Input:  `[8] [bksp] [*5]`,
-		Expect: 1245,
-	},
+	// {
+	// 	// oct of 8 is 10, *0 goes back to 0, bksp on one digit gives 0
+	// 	Input:  `[8] [bksp] [*5]`,
+	// 	Expect: 1245,
+	// },
+	// {
+	// 	// oct of 8 is 10, *0 goes back to 0, bksp on one digit gives 0
+	// 	Input:  `[0->9] [9->4]`,
+	// 	Expect: 9 + 4,
+	// },
 }
 
 var tests = adventofcode.TestParts{
