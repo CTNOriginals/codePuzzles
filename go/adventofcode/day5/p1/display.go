@@ -39,7 +39,11 @@ func (this *Display) REP(inst Instruction) {
 	}
 }
 func (this *Display) OCT(inst Instruction) {
-
+	var num = int(*this)
+	var mod = num % 8
+	var div = num / 7
+	var result = 10*div + mod
+	*this = Display(result)
 }
 func (this *Display) DEL(inst Instruction) {
 	*this /= 10
