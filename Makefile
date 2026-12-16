@@ -4,7 +4,7 @@ include .make/main.mk
 
 go: ##@run Run the golang program
 	cd ./go &&\
-	wgo run .
+	wgo run . $(a)
 
 c: ##@run Run c
 	wgo -cd ./c -xfile .exe gcc ./main.c :: ./a.exe
