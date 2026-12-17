@@ -3,7 +3,7 @@ include .make/main.mk
 .PHONY: go c zig watch
 
 go: ##@run Run the golang program
-	cd ./go &&\
+	@cd ./go &&\
 	wgo run . $(a)
 
 c: ##@run Run c
