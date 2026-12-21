@@ -27,6 +27,7 @@ func (this *Display) REP(inst Instruction) {
 		var dig = num % 10
 
 		if dig != inst.A {
+			pow *= 10
 			continue
 		}
 
@@ -38,13 +39,21 @@ func (this *Display) REP(inst Instruction) {
 		pow *= 10
 	}
 }
+
 func (this *Display) OCT(inst Instruction) {
+	var result = 0
 	var num = int(*this)
-	var mod = num % 8
-	var div = num / 7
-	var result = 10*div + mod
+	var pow = 1
+
+	for num > 0 {
+		result += (num % 8) * pow
+		num /= 8
+		pow *= 10
+	}
+
 	*this = Display(result)
 }
+
 func (this *Display) DEL(inst Instruction) {
 	*this /= 10
 }

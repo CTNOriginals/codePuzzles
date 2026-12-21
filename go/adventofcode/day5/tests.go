@@ -20,11 +20,11 @@ var part1 = []adventofcode.TestCase{
 	// 	Input:  `[5] [5]`,
 	// 	Expect: 615,
 	// },
-	// {
-	// 	// no button can get the display away from 0
-	// 	Input:  `[bksp] [/3] [*5] [oct]`,
-	// 	Expect: 0,
-	// },
+	{
+		// no button can get the display away from 0
+		Input:  `[2] [2->8] [bksp] [/3] [*5] [oct]`,
+		Expect: 0,
+	},
 	// {
 	// 	// replacing digits works on the starting 0: 0, 8, 24, 72
 	// 	Input:  `[0->8] [*3]`,
@@ -55,10 +55,10 @@ var part1 = []adventofcode.TestCase{
 	// 	Input:  `[7] [oct]`,
 	// 	Expect: 976,
 	// },
-	{
-		Input:  `[0]`,
-		Expect: 0,
-	},
+	// {
+	// 	Input:  `[0]`,
+	// 	Expect: 0,
+	// },
 }
 
 var tests = adventofcode.TestParts{
