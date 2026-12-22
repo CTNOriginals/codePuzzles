@@ -65,7 +65,7 @@ var tests = adventofcode.TestParts{
 	adventofcode.P1: part1,
 	adventofcode.P2: []adventofcode.TestCase{
 		{
-			Input:  "",
+			Input:  "[1] [*2] [b]",
 			Expect: 0,
 		},
 	},
