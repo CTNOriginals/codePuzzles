@@ -5,8 +5,14 @@ import adventofcode "leetcode_submissions/adventofcode"
 var tests = adventofcode.TestParts{
 	adventofcode.P1: []adventofcode.TestCase{
 		{
-			Input:  "",
-			Expect: 0,
+			Input: `7-8
+6-9,8
+1-4,6
+5-7,6,2
+9-2,4
+3-1
+8-3`,
+			Expect: 6,
 		},
 	},
 	adventofcode.P2: []adventofcode.TestCase{
