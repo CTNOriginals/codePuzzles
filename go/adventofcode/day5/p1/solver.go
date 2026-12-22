@@ -1,6 +1,7 @@
 package p1
 
 import (
+	"fmt"
 	"strings"
 )
 
@@ -30,7 +31,7 @@ func Solve(input string) int {
 		buttons[i] = NewInstruction(op, but)
 	}
 
-	var combos = buttons.Combinations()
+	var combos = buttons.Combinations(3)
 	// fmt.Printf("\n%s\n", combos)
 
 	var numbers = make(map[int]Buttons)
@@ -42,7 +43,7 @@ func Solve(input string) int {
 			display.Execute(inst)
 		}
 
-		// fmt.Printf("%d: %s\n", display, buttons)
+		fmt.Printf("%d: %s\n", display, buttons)
 
 		if _, exists := numbers[int(display)]; !exists {
 			sum += int(display)

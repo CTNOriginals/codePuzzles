@@ -9,12 +9,12 @@ import (
 type Buttons []Instruction
 type Combination []Buttons
 
-func (this Buttons) Combinations() Combination {
+func (this Buttons) Combinations(limit int) Combination {
 	var comb = make(Combination, 0)
 	var slot = []int{0}
 	var current = Buttons{this[slot[0]]}
 
-	for len(slot) < 4 {
+	for len(slot) <= limit {
 		comb = append(comb, slices.Clone(current))
 
 		for pos := 0; pos <= len(slot); pos++ {
