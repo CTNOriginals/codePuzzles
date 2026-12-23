@@ -59,8 +59,33 @@ var tests = adventofcode.TestParts{
 	},
 	adventofcode.P2: []adventofcode.TestCase{
 		{
-			Input:  ``,
-			Expect: 0,
+			Input: `#...#
+.....
+.....
+.....
+#...#`,
+			Expect:   1,
+			Stringer: inputStringer,
+		},
+		{
+			Input: `.#...
+....#
+.....
+#....
+...#.`,
+			Expect:   1,
+			Stringer: inputStringer,
+		},
+		{
+			Input: `..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..`,
+			Expect:   6,
+			Stringer: inputStringer,
 		},
 	},
 }

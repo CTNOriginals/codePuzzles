@@ -52,14 +52,20 @@ func countFromCoord(grid Grid, orig Coord) int {
 	return count
 }
 
-func Solve(input string) int {
+func ParseInput(input string) Grid {
 	var rows = strings.Split(input, "\n")
 	var grid = make(Grid, len(rows))
-	var count = 0
 
 	for i, row := range rows {
 		grid[i] = []rune(row)
 	}
+
+	return grid
+}
+
+func Solve(input string) int {
+	var grid = ParseInput(input)
+	var count = 0
 
 	for x, row := range grid {
 		for y, char := range row {
