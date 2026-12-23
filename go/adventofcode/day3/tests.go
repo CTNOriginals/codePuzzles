@@ -87,5 +87,16 @@ var tests = adventofcode.TestParts{
 			Expect:   6,
 			Stringer: inputStringer,
 		},
+		{
+			Input: `#.#....
+.....#.
+#.#....
+.#.....
+...#..#
+#..#...
+..#..#.`,
+			Expect:   3,
+			Stringer: inputStringer,
+		},
 	},
 }
