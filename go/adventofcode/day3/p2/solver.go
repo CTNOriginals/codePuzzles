@@ -1,6 +1,8 @@
 package p2
 
-import "leetcode_submissions/adventofcode/day3/p1"
+import (
+	. "leetcode_submissions/adventofcode/day3/utils"
+)
 
 /*
 # . . . #
@@ -21,13 +23,13 @@ import "leetcode_submissions/adventofcode/day3/p1"
 .#.......#.....#.......#.
 
 
-#..#..#
-.......
-.......
-#..#..#
-.......
-.......
-#..#..#
+#..#..#  ..#....
+.......  ....#..
+.......  .#....#
+#..#..#  ...#...
+.......  #....#.
+.......  ..#....
+#..#..#  ....#..
 
 . . # . . . .
 . . . . # . .
@@ -36,14 +38,6 @@ import "leetcode_submissions/adventofcode/day3/p1"
 # . . . . # .
 . . # . . . .
 . . . . # . .
-
-..#....
-....#..
-.#....#
-...#...
-#....#.
-..#....
-....#..
 
 ..#........#...#....#...#...#....#...#........#..
 ..2........8...3....4...3...3....4...3........8..2
@@ -54,10 +48,30 @@ import "leetcode_submissions/adventofcode/day3/p1"
 ...............4........4...4........4...........
 ........................5........5...5........5..
 ...........6...6.................6...6...........
+
+             1,0           2,0
+# . . #     . # . .     . . # .
+. . . .     . . . #     # . . .
+. . . .     # . . .     . . . #
+# . . #     . . # .     . # . .
+               2,3       1,3
 */
 
-func Solve(input string) int {
-	var grid = p1.ParseInput(input)
-	_ = grid
+func countFromPos(grid Grid, pos Coord, dir int) int {
 	return 0
+}
+
+func Solve(input string) int {
+	var grid = ParseInput(input)
+	var count = 0
+
+	for x, row := range grid {
+		for y, char := range row {
+			if char == Tree {
+				count += countFromPos(grid, Coord{X: x, Y: y}, 0)
+			}
+		}
+	}
+
+	return count
 }

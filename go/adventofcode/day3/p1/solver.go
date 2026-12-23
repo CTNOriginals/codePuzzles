@@ -1,46 +1,23 @@
 package p1
 
 import (
-	"strings"
+	. "leetcode_submissions/adventofcode/day3/utils"
 )
-
-type Object = rune
-
-const (
-	Tree   Object = '#'
-	Ground Object = '.'
-)
-
-type Coord struct {
-	X int
-	Y int
-}
-
-func (this Coord) char(grid Grid) Object {
-	if this.X >= len(grid) || this.Y >= len(grid[this.X]) {
-		return Ground
-	}
-
-	return grid[this.X][this.Y]
-}
-
-type Row = []rune
-type Grid = []Row
 
 func countFromCoord(grid Grid, orig Coord) int {
 	var count = 0
 
 	for dist := 1; orig.X+dist < len(grid) && orig.Y+dist < len(grid[orig.X]); dist++ {
-		var pos = Coord{orig.X + dist, orig.Y + dist}
+		var pos = Coord{X: orig.X + dist, Y: orig.Y + dist}
 
-		if pos.char(grid) != Tree {
+		if pos.Char(grid) != Tree {
 			continue
 		}
 
-		var h = Coord{orig.X, orig.Y + dist}
-		var v = Coord{orig.X + dist, orig.Y}
+		var h = Coord{X: orig.X, Y: orig.Y + dist}
+		var v = Coord{X: orig.X + dist, Y: orig.Y}
 
-		if h.char(grid) != Tree || v.char(grid) != Tree {
+		if h.Char(grid) != Tree || v.Char(grid) != Tree {
 			continue
 		}
 
@@ -50,17 +27,6 @@ func countFromCoord(grid Grid, orig Coord) int {
 	println("\n")
 
 	return count
-}
-
-func ParseInput(input string) Grid {
-	var rows = strings.Split(input, "\n")
-	var grid = make(Grid, len(rows))
-
-	for i, row := range rows {
-		grid[i] = []rune(row)
-	}
-
-	return grid
 }
 
 func Solve(input string) int {
@@ -73,7 +39,7 @@ func Solve(input string) int {
 				continue
 			}
 
-			count += countFromCoord(grid, Coord{x, y})
+			count += countFromCoord(grid, Coord{X: x, Y: y})
 		}
 	}
 
