@@ -3,7 +3,6 @@ package adventofcode
 import (
 	"fmt"
 	"leetcode_submissions/utils"
-	"time"
 
 	"github.com/TwiN/go-color"
 )
@@ -16,14 +15,23 @@ type TestCase struct {
 type TestParts = map[Part][]TestCase
 
 func Test(solver FnSolver, tests []TestCase) {
-	defer utils.Duration(utils.Track("Total Time"))
+	var totalTimer = utils.Timer{}
+	totalTimer.Set()
+
+	// defer utils.Duration(utils.Track("Total Time"))
+	defer func() {
+		totalTimer.Stop()
+		utils.LogTime("Total Time", totalTimer.Duration())
+	}()
+
+	var timer = utils.Timer{}
 
 	for i, test := range tests {
-		var startTime = time.Now()
-
+		timer.Set()
 		var result = solver(test.Input)
+		timer.Stop()
 
-		printResult(test, i, result, startTime)
+		printResult(test, i, result, timer)
 	}
 }
 
@@ -34,7 +42,7 @@ func Solve(solver FnSolver, data string) {
 	}})
 }
 
-func printResult(test TestCase, index int, result Output, startTime time.Time) {
+func printResult(test TestCase, index int, result Output, timer utils.Timer) {
 	var isEqual = result == test.Expect
 	var resultStr = utils.If(isEqual, color.InGreen(result), color.InRed(result))
 
@@ -45,5 +53,5 @@ func printResult(test TestCase, index int, result Output, startTime time.Time) {
 
 	var output = fmt.Sprintf("%s: %v (%v) %s", color.InBlue(index), input, test.Expect, resultStr)
 
-	utils.Duration(output, startTime, "\n")
+	utils.LogTime(output, timer.Duration(), "\n")
 }
