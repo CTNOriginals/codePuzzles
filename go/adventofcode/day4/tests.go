@@ -147,8 +147,8 @@ var tests = adventofcode.TestParts{
 		// 			Stringer: inputStringer,
 		// 		},
 		{
-			Input:    `01?110`,
-			Expect:   3,
+			Input:    `011??1001?1010??`,
+			Expect:   7,
 			Stringer: inputStringer,
 		},
 		// {

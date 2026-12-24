@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
 )
 
 const BLANK rune = '?'
@@ -107,7 +108,7 @@ func (this Sequence) Generate() Sequence {
 	var cycles = 0
 
 	for ; !valid.state(); cycles++ {
-		// time.Sleep(time.Millisecond * 10)
+		time.Sleep(time.Millisecond * 10)
 		valid = this.validate(pattern)
 		if valid.state() {
 			break

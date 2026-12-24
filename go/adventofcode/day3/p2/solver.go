@@ -5,7 +5,7 @@ import (
 	. "leetcode_submissions/adventofcode/day3/utils"
 )
 
-func getSquareHole(grid Grid, orig Coord, next Coord) Matrix {
+func getSquareHole(orig Coord, next Coord) Matrix {
 	var rel = orig.Relative(next)
 	var rev = next.Relative(orig)
 
@@ -18,8 +18,19 @@ func getSquareHole(grid Grid, orig Coord, next Coord) Matrix {
 		Y: next.Y - rev.X,
 	}
 
-	fmt.Printf("%s:%s > %s:%s = %s %s\n", string(orig.Get(grid)), orig, next, string(next.Get(grid)), rel, rev)
+	fmt.Printf("%s > %s = %s %s\n", orig, next, bl, br)
+
 	return Matrix{orig, next, bl, br}
+}
+
+func isSquare(grid Grid, orig Coord, next Coord) bool {
+	var matrix = getSquareHole(orig, next)
+
+	if !matrix.OnlyTrees(grid) {
+		return false
+	}
+
+	return true
 }
 
 func Solve(input string) int {
@@ -37,17 +48,12 @@ func Solve(input string) int {
 
 	for i, orig := range trees {
 		for _, next := range trees[i+1:] {
-			if next.X <= orig.X {
+			if next.X <= orig.X || next.Y == len(grid)-1 {
 				continue
 			}
 
-			var matrix = getSquareHole(grid, orig, next)
-			if matrix.OnlyTrees(grid) {
-				count += 1
-			}
-
-			if orig.X == 2 && orig.Y == 0 || matrix.OnlyTrees(grid) {
-				fmt.Printf("%s = %t\n\n", matrix, matrix.OnlyTrees(grid))
+			if isSquare(grid, orig, next) {
+				count++
 			}
 		}
 	}
