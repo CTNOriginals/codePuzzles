@@ -23,10 +23,16 @@ import (
 . . . . # . .
 */
 
-func fitsInSquareHole(grid Grid, orig Coord, next Coord) bool {
+func getSquareHole(grid Grid, orig Coord, next Coord) Matrix {
 	var rel = orig.Relative(next)
-	fmt.Printf("%s > %s = %s\n", orig, next, rel)
-	return false
+
+	var corner = Coord{
+		X: orig.X - rel.Y,
+		Y: orig.Y - rel.X,
+	}.Abs()
+
+	fmt.Printf("%s:%s > %s:%s = %s\n", string(orig.Get(grid)), orig, next, string(next.Get(grid)), rel)
+	return Matrix{orig, next, corner}
 }
 
 func Solve(input string) int {
@@ -51,9 +57,23 @@ func Solve(input string) int {
 			// 	break
 			// }
 
-			if fitsInSquareHole(grid, orig, next) {
-				count += 1
+			if next.X <= orig.X {
+				continue
 			}
+
+			var matrix = getSquareHole(grid, orig, next)
+
+			fmt.Printf(
+				"%s:%s %s:%s\n%s:%s %s:%s\n\n",
+				string(matrix[0].Get(grid)),
+				matrix[0],
+				matrix[1],
+				string(matrix[1].Get(grid)),
+				string(matrix[2].Get(grid)),
+				matrix[2],
+				matrix[3],
+				string(matrix[3].Get(grid)),
+			)
 		}
 	}
 

@@ -1,14 +1,27 @@
 package utils
 
-import "fmt"
+import (
+	"fmt"
+
+	"codeberg.org/CTNOriginals/colorizer/ansicodes"
+)
 
 type Coord struct {
 	X int
 	Y int
 }
 
+func (this Coord) Get(grid Grid) Object {
+	if this.X < 0 || this.X >= len(grid) || this.Y < 0 || this.Y >= len(grid[this.X]) {
+		return Ground
+	}
+
+	return grid[this.Y][this.X]
+}
+
+// Kept for part1 to keep functioning
 func (this Coord) Char(grid Grid) Object {
-	if this.X >= len(grid) || this.Y >= len(grid[this.X]) {
+	if this.X < 0 || this.X >= len(grid) || this.Y < 0 || this.Y >= len(grid[this.X]) {
 		return Ground
 	}
 
@@ -35,5 +48,10 @@ func (this Coord) Abs() Coord {
 }
 
 func (this Coord) String() string {
-	return fmt.Sprintf("%d|%d", this.X, this.Y)
+	return fmt.Sprintf(
+		"%s%d%s%d%s",
+		ansicodes.ColorGreen.Ansi(), this.X,
+		ansicodes.ColorRed.Ansi(), this.Y,
+		ansicodes.StyleReset.Ansi(),
+	)
 }
