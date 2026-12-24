@@ -2,6 +2,10 @@ package day6
 
 import adventofcode "leetcode_submissions/adventofcode"
 
+func inputStringer(input string) string {
+	return "\n" + input
+}
+
 var part1 = []adventofcode.TestCase{
 	{
 		Input: `7-8
@@ -11,7 +15,19 @@ var part1 = []adventofcode.TestCase{
 9-2,4
 3-1
 8-3`,
-		Expect: 6,
+		Expect:   6,
+		Stringer: inputStringer,
+	},
+	{
+		Input: `6-9
+3-4,8
+1-5,8
+7-4,2,5
+4-1,6
+9-3
+2-6`,
+		Expect:   4,
+		Stringer: inputStringer,
 	},
 	{
 		Input: `18-5,10,15
@@ -36,7 +52,8 @@ var part1 = []adventofcode.TestCase{
 15-20,23
 21-8,11
 2-24`,
-		Expect: 16,
+		Expect:   16,
+		Stringer: inputStringer,
 	},
 	{
 		Input: `30-9,21
@@ -86,12 +103,13 @@ var part1 = []adventofcode.TestCase{
 26-3,42
 17-2
 43-22,4`,
-		Expect: 11,
+		Expect:   11,
+		Stringer: inputStringer,
 	},
 }
 
 var tests = adventofcode.TestParts{
-	adventofcode.P1: part1[:1],
+	adventofcode.P1: part1[0:1],
 	adventofcode.P2: []adventofcode.TestCase{
 		{
 			Input:  "",
