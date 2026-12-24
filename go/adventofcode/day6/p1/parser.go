@@ -33,22 +33,30 @@ func parseLine(line []rune) (Node, Connections) {
 
 	conns = append(conns, toNumber(line[pos:]))
 
-	return Node(node), conns
+	return node, conns
 }
 
-func parse(input []rune) Data {
+func parse(input []rune) (Data, []int) {
 	var data = make(Data)
-
+	var list = make([]int, 0)
 	var pos = 0
+
+	var push = func(i int) {
+		var node, conns = parseLine(input[pos:i])
+		pos = i + 1
+		data[node] = conns
+		list = append(list, int(node))
+	}
+
 	for i, char := range input {
 		if char != '\n' {
 			continue
 		}
 
-		var node, conns = parseLine(input[pos:i])
-		pos = i + 1
-		data[node] = conns
+		push(i)
 	}
 
-	return data
+	push(len(input))
+
+	return data, list
 }

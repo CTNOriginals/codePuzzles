@@ -2,15 +2,15 @@ package p1
 
 import "fmt"
 
-type Node int
+type Node = int
 type Connections []int
 type Data map[Node]Connections
 
 func Solve(input string) int {
-	var data = parse([]rune(input))
+	var data, list = parse([]rune(input))
 
-	for k, v := range data {
-		fmt.Printf("%d: %v\n", k, v)
+	for _, key := range list {
+		fmt.Printf("%d: %v\n", key, data[key])
 	}
 
 	return 0
