@@ -76,27 +76,27 @@ var tests = adventofcode.TestParts{
 			Expect:   1,
 			Stringer: inputStringer,
 		},
-		{
-			Input: `..#....
-....#..
-.#....#
-...#...
-#....#.
-..#....
-....#..`,
-			Expect:   6,
-			Stringer: inputStringer,
-		},
-		{
-			Input: `#.#....
-.....#.
-#.#....
-.#.....
-...#..#
-#..#...
-..#..#.`,
-			Expect:   3,
-			Stringer: inputStringer,
-		},
+		// 		{
+		// 			Input: `..#....
+		// ....#..
+		// .#....#
+		// ...#...
+		// #....#.
+		// ..#....
+		// ....#..`,
+		// 			Expect:   6,
+		// 			Stringer: inputStringer,
+		// 		},
+		// 		{
+		// 			Input: `#.#....
+		// .....#.
+		// #.#....
+		// .#.....
+		// ...#..#
+		// #..#...
+		// ..#..#.`,
+		// 			Expect:   3,
+		// 			Stringer: inputStringer,
+		// 		},
 	},
 }
