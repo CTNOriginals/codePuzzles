@@ -62,5 +62,5 @@ func parse(input []rune) (*Data, []ID) {
 
 	parseLine(&data, list, input[pos:])
 
-	return &data, list.Con.AsIds()
+	return &data, list.Out.AsIds()
 }
