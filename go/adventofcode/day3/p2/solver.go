@@ -7,18 +7,18 @@ import (
 
 func getSquareHole(grid Grid, orig Coord, next Coord) Matrix {
 	var rel = orig.Relative(next)
+	var rev = next.Relative(orig)
 
 	var bl = Coord{
 		X: orig.X - rel.Y,
 		Y: orig.Y + rel.X,
 	}
-
 	var br = Coord{
-		X: bl.Y,
-		Y: next.X,
+		X: next.X + rev.Y,
+		Y: next.Y - rev.X,
 	}
 
-	fmt.Printf("%s:%s > %s:%s = %s\n", string(orig.Get(grid)), orig, next, string(next.Get(grid)), rel)
+	fmt.Printf("%s:%s > %s:%s = %s %s\n", string(orig.Get(grid)), orig, next, string(next.Get(grid)), rel, rev)
 	return Matrix{orig, next, bl, br}
 }
 
@@ -44,9 +44,11 @@ func Solve(input string) int {
 			var matrix = getSquareHole(grid, orig, next)
 			if matrix.OnlyTrees(grid) {
 				count += 1
-				fmt.Printf("%s\n\n", matrix)
 			}
 
+			if orig.X == 2 && orig.Y == 0 || matrix.OnlyTrees(grid) {
+				fmt.Printf("%s = %t\n\n", matrix, matrix.OnlyTrees(grid))
+			}
 		}
 	}
 

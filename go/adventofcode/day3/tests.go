@@ -125,16 +125,16 @@ var tests = adventofcode.TestParts{
 			Expect:   6,
 			Stringer: gridString,
 		},
-		// 		{
-		// 			Input: `#.#....
-		// .....#.
-		// #.#....
-		// .#.....
-		// ...#..#
-		// #..#...
-		// ..#..#.`,
-		// 			Expect:   3,
-		// 			Stringer: gridString,
-		// 		},
+		{
+			Input: `#.#....
+.....#.
+#.#....
+.#.....
+...#..#
+#..#...
+..#..#.`,
+			Expect:   3,
+			Stringer: gridString,
+		},
 	},
 }
