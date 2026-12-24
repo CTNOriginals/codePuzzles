@@ -2,13 +2,11 @@ package p1
 
 import "fmt"
 
-type Data map[int]*Node
-
 func Solve(input string) int {
 	var data, list = parse([]rune(input))
 
-	for _, key := range list {
-		fmt.Printf("%d: %v\n", key, data[key])
+	for _, id := range list {
+		fmt.Printf("%s\n", (*data)[id])
 	}
 
 	return 0
