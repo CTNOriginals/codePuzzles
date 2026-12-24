@@ -1,9 +1,15 @@
 package day6
 
-import adventofcode "leetcode_submissions/adventofcode"
+import (
+	"fmt"
+	adventofcode "leetcode_submissions/adventofcode"
+	"strings"
+)
 
 func inputStringer(input string) string {
-	return "\n" + input
+	input = strings.ReplaceAll(input, "\n", "]) (")
+	input = strings.ReplaceAll(input, "-", "[")
+	return fmt.Sprintf("(%s])\n", input)
 }
 
 var part1 = []adventofcode.TestCase{
