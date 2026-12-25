@@ -21,3 +21,5 @@ type Token struct {
 	Pos     int
 	Content string
 }
+
+type TokenList []Token

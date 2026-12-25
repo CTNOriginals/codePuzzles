@@ -1,7 +1,71 @@
 package p1
 
+const EOT rune = 4
+
 type Cursor struct {
 	Content []rune
-	Pos     int
 	Orig    int
+	Pos     int
+}
+
+func NewCursor(content []rune) Cursor {
+	return Cursor{
+		Content: content,
+	}
+}
+
+func (this Cursor) IsEOT() bool {
+	return this.Pos == len(this.Content)
+}
+
+func (this *Cursor) Advance(amount int) {
+	(*this).Pos += amount
+
+	if this.Pos >= len(this.Content) {
+		(*this).Pos = len(this.Content)
+	}
+}
+
+func (this *Cursor) Backup(amount int) {
+	(*this).Pos -= amount
+
+	if this.Pos <= this.Orig {
+		(*this).Pos = this.Orig
+	}
+}
+
+func (this Cursor) Peek() rune {
+	if this.IsEOT() {
+		return EOT
+	}
+
+	return this.Content[this.Pos]
+}
+
+func (this Cursor) Stream() []rune {
+	if this.IsEOT() {
+		if this.Orig < this.Pos {
+			return this.Content[this.Orig:]
+		} else {
+			return []rune{EOT}
+		}
+	}
+
+	return this.Content[this.Orig:this.Pos]
+}
+
+func (this *Cursor) Read() rune {
+	var char = this.Peek()
+
+	if char != EOT {
+		this.Advance(1)
+	}
+
+	return char
+}
+
+func (this *Cursor) Consume() []rune {
+	var stream = this.Stream()
+	(*this).Orig = this.Pos
+	return stream
 }
