@@ -2,6 +2,10 @@ package day7
 
 import adventofcode "leetcode_submissions/adventofcode"
 
+func inputStringer(input string) string {
+	return "\n" + input + "\n"
+}
+
 var part1 = []adventofcode.TestCase{
 	{
 		Input: `A is at 10606,13707
@@ -12,7 +16,8 @@ G is +0,-0 from H
 SHOVEL is between F and C
 F is at 9960,13817
 D is between E and B`,
-		Expect: 0,
+		Expect:   1018513797,
+		Stringer: inputStringer,
 	},
 }
 
