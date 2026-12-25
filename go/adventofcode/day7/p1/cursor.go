@@ -1,6 +1,11 @@
 package p1
 
-import "fmt"
+import (
+	"fmt"
+	"slices"
+
+	"codeberg.org/CTNOriginals/colorizer/ansicodes"
+)
 
 const EOT rune = 4
 
@@ -81,4 +86,29 @@ func (this *Cursor) ReadFunc(fn func(char rune) bool) error {
 	}
 
 	return nil
+}
+
+func (this Cursor) String() string {
+	var content = make([]rune, len(this.Content))
+	copy(content, this.Content)
+
+	var inverse = []rune(ansicodes.StyleReverse.Ansi())
+	var dim = []rune(ansicodes.StyleDim.Ansi())
+	var reset = []rune(ansicodes.StyleReset.Ansi())
+
+	content = append(dim, content...)
+
+	if this.IsEOT() {
+		return string(content) + string(reset)
+	}
+
+	var offset = len(dim)
+
+	content = slices.Insert(content, this.Orig+offset, reset...)
+	offset += len(reset)
+	content = slices.Insert(content, this.Orig+offset, inverse...)
+	offset += len(inverse)
+	content = slices.Insert(content, this.Pos+offset+1, reset...)
+
+	return string(content)
 }
