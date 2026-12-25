@@ -1,5 +1,7 @@
 package p1
 
+import "fmt"
+
 const EOT rune = 4
 
 type Cursor struct {
@@ -68,4 +70,15 @@ func (this *Cursor) Consume() []rune {
 	var stream = this.Stream()
 	(*this).Orig = this.Pos
 	return stream
+}
+
+// Reads until fn returns false
+func (this *Cursor) ReadFunc(fn func(char rune) bool) error {
+	for fn(this.Peek()) {
+		if this.Read() == EOT {
+			return fmt.Errorf("End Of Transmission")
+		}
+	}
+
+	return nil
 }
