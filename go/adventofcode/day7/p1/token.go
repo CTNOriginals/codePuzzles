@@ -11,6 +11,8 @@ const (
 	PLUS
 	MINUS
 	SEPERATOR
+	EOL
+	EOF
 )
 
 type Token struct {
