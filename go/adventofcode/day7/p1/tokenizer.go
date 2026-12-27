@@ -10,33 +10,103 @@ type TokenHandler struct {
 	Process func(cursor *Cursor) []rune
 }
 
+func untilNextSpace(cursor *Cursor) []rune {
+	cursor.ReadFunc(func(char rune) bool {
+		return !unicode.IsSpace(char)
+	})
+
+	return cursor.Stream()
+}
+
+func wordHandler(char rune) TokenHandler {
+	return TokenHandler{
+		Test: func(cursor Cursor) bool {
+			return cursor.Peek() == char
+		},
+		Process: untilNextSpace,
+	}
+}
+
 var handlers = map[TokenType]TokenHandler{
 	NONE: {
 		Test: func(cursor Cursor) bool {
 			var char = cursor.Peek()
-			return unicode.IsSpace(char)
+			return char == ' ' || char == '\t'
 		},
 		Process: func(cursor *Cursor) []rune {
 			cursor.ReadFunc(func(char rune) bool {
-				return unicode.IsSpace(char)
+				return char == ' ' || char == '\t'
 			})
 
 			return nil
 		},
 	},
-	IDENT: {
+	EOL: {
 		Test: func(cursor Cursor) bool {
 			var char = cursor.Peek()
-			return char >= 'A' && char <= 'Z'
+			return char == '\n' || char == '\r'
 		},
 		Process: func(cursor *Cursor) []rune {
 			cursor.ReadFunc(func(char rune) bool {
-				return !unicode.IsSpace(char)
+				return char == '\n' || char == '\r'
 			})
 
 			return cursor.Stream()
 		},
 	},
+
+	IDENT: {
+		Test: func(cursor Cursor) bool {
+			var char = cursor.Peek()
+			return char >= 'A' && char <= 'Z'
+		},
+		Process: untilNextSpace,
+	},
+	PLUS: {
+		Test: func(cursor Cursor) bool {
+			return cursor.Peek() == '+'
+		},
+		Process: func(cursor *Cursor) []rune {
+			cursor.Read()
+			return cursor.Stream()
+		},
+	},
+	MINUS: {
+		Test: func(cursor Cursor) bool {
+			return cursor.Peek() == '-'
+		},
+		Process: func(cursor *Cursor) []rune {
+			cursor.Read()
+			return cursor.Stream()
+		},
+	},
+	VALUE: {
+		Test: func(cursor Cursor) bool {
+			var char = cursor.Peek()
+			return char >= '0' && char <= '9'
+		},
+		Process: func(cursor *Cursor) []rune {
+			cursor.ReadFunc(func(char rune) bool {
+				return unicode.IsNumber(char)
+			})
+
+			return cursor.Stream()
+		},
+	},
+	SEPERATOR: {
+		Test: func(cursor Cursor) bool {
+			return cursor.Peek() == ','
+		},
+		Process: func(cursor *Cursor) []rune {
+			cursor.Read()
+			return cursor.Stream()
+		},
+	},
+	ASSIGN:  wordHandler('i'),
+	AT:      wordHandler('a'),
+	BETWEEN: wordHandler('b'),
+	AND:     wordHandler('a'),
+	FROM:    wordHandler('f'),
 }
 
 func Tokenize(content []rune) TokenList {
